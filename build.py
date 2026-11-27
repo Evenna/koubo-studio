@@ -17,7 +17,7 @@ EH = "https://evenna.github.io/evans-home"
 # status: draft=改稿中, wait=等你录, anim=做动画中, done=已定稿
 EPISODES = [
   ("05-perplexity-ruler", "OpenAI 的智力尺子：困惑度", "draft", "初稿 v1 待你审 · 1086 字 ≈ 4.0 分钟", []),
-  ("04-loop-transformer", "Loop Transformer：同一组层多跑几遍", "draft", "初稿 v1 待你审 · 1123 字 ≈ 4.2 分钟", []),
+  ("04-loop-transformer", "Loop Transformer：同一组层多跑几遍", "draft", "初稿 v1 待你审 · 1124 字 ≈ 4.2 分钟", []),
   ("03-ai-infra", "AI Infra 是什么", "draft", "初稿 v1 待你审", []),
   ("02-xiaodou", "小豆 Personal Agent", "done", "竖版 49 镜 · 4:22",
      [("成片", f"{EH}/xiaodou-fde/"), ("在线源码预览", f"{EH}/xiaodou-fde/src/player.html"),
