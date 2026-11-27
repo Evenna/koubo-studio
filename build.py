@@ -16,25 +16,13 @@ EH = "https://evenna.github.io/evans-home"
 
 # status: draft=改稿中, wait=等你录, anim=做动画中, done=已定稿
 EPISODES = [
-  ("10-ai-infra", "AI Infra 是什么", "draft", "初稿 v1 待你审", []),
-  ("09-loop-transformer", "Loop Transformer 循环架构", "done", "4 分钟稿 + 剪辑脚本 · 纸拼贴样片",
-     [("样片", f"{EH}/collage-v2/")]),
-  ("08-xiaodou", "小豆 Personal Agent", "done", "竖版 49 镜 · 4:22",
+  ("03-ai-infra", "AI Infra 是什么", "draft", "初稿 v1 待你审", []),
+  ("02-xiaodou", "小豆 Personal Agent", "done", "竖版 49 镜 · 4:22",
      [("成片", f"{EH}/xiaodou-fde/"), ("在线源码预览", f"{EH}/xiaodou-fde/src/player.html"),
       ("源码", "https://github.com/Evenna/evans-home/tree/main/xiaodou-fde/src")]),
-  ("07-fde", "FDE 前线部署工程师", "done", "横版 29 镜 · 2:31 · 含发布包",
+  ("01-fde", "FDE 前线部署工程师", "done", "横版 29 镜 · 2:31 · 含发布包",
      [("成片", f"{EH}/fde-talk/"), ("在线源码预览", f"{EH}/fde-talk/src/player.html"),
-      ("源码", "https://github.com/Evenna/evans-home/tree/main/fde-talk/src"),
-      ("3D 版样片", f"{EH}/fde-3d/")]),
-  ("06-riemann", "黎曼猜想 · Claude 41 天", "done", "按你录音对位的剪辑分镜 v5 · 64 镜 4:38", []),
-  ("05-distill", "大模型蒸馏", "done", "12 段白线透明底动画 3840×2160",
-     [("动画下载 v2（07–12）", "https://github.com/Evenna/distill-anim-assets/releases/download/distill-v2/distill_anim_v2.zip"),
-      ("动画下载 v1（01–06）", "https://github.com/Evenna/distill-anim-assets/releases/download/distill-v1/distill_anim_v1.zip")]),
-  ("04-deepseek", "DeepSeek", "done", "6 段白线透明底动画", []),
-  ("03-model-training", "模型是怎么训练出来的", "done", "定稿 v3 · 1900 字", []),
-  ("02-agent-moat", "通用 Agent 会吃掉垂直 Agent 吗", "done", "定稿 · 2000 字", []),
-  ("01-diffusion", "扩散模型 · AI 替代", "done", "单段动画",
-     [("动画下载", "https://github.com/Evenna/diffusion-anim-assets/releases/download/v1/diffusion-ai-replace-1080p.mov")]),
+      ("源码", "https://github.com/Evenna/evans-home/tree/main/fde-talk/src")]),
 ]
 STAT = {"draft": ("改稿中", "#E9B44C"), "wait": ("等你录音", "#7FB2FF"),
         "anim": ("做动画中", "#E5673F"), "done": ("已定稿", "#8FD3B4")}
