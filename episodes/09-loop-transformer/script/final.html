@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loop Transformer 循环架构 · script/final.md</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0D0E11;color:#F2EDE4;font:15px/1.7 -apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.w{max-width:980px;margin:0 auto;padding:56px 28px 90px}a{color:#F2EDE4}
+h1{font-size:34px;margin:0 0 6px;letter-spacing:.02em}.sub{color:#8a8f98;margin:0 0 40px}
+.flow{display:flex;gap:0;margin:0 0 44px;border-top:1px solid #23262c;border-bottom:1px solid #23262c}
+.flow div{flex:1;padding:14px 10px;font-size:13px;color:#8a8f98}.flow b{display:block;color:#F2EDE4;font-size:14px}
+.ep{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 0;border-top:1px solid #1b1d22}
+.no{font:600 28px/1 "Bebas Neue",Impact,sans-serif;color:#4a4f58}
+.t{font-size:19px;font-weight:600}.st{font-size:12px;margin-left:10px;padding:1px 8px;border-radius:9px;border:1px solid}
+.note{color:#8a8f98;font-size:13px;margin:2px 0 12px}
+.row{display:grid;grid-template-columns:52px 1fr;font-size:14px;line-height:2}.row span{color:#5c616b}
+.row a{margin-right:16px;text-decoration:none;border-bottom:1px solid #3a3e46}.row a:hover{border-color:#E5673F}
+.row i{color:#3d414a;font-style:normal}a.fin{border-color:#8FD3B4}
+.doc{max-width:820px}.doc pre{white-space:pre-wrap;background:#14161a;padding:14px}.doc table{border-collapse:collapse}
+.doc td,.doc th{border:1px solid #2a2d33;padding:4px 8px}.back{color:#8a8f98;text-decoration:none;font-size:13px}
+</style></head><body><div class="w"><a class="back" href="../../../index.html">← 返回总览</a><h1 style="font-size:22px;margin-top:18px">Loop Transformer 循环架构 · script/final</h1><div class="doc"><p>【0:00–0:20｜无人声｜三段别人的声音】11/20 发布页 → 11/23 发布页 → 技术论坛里一句"这不是循环网络的翻版吗"（TTS 念，标注不是原声）</p>
+<h3>① 钩子</h3>
+<p>十一月二十号那几天，我在时间线上连着刷到两条发布。
+一条是一个很小的开源模型，一条是智谱的新旗舰。
+参数差了快三十倍，架构是同一个。
+我第一反应是巧合。
+但把两边的东西都看完之后，我觉得不是。</p>
+<h3>② 三条路</h3>
+<p>先说背景，不然后面听不懂。
+过去几年让模型变聪明，主要两条路。
+第一条，往高里盖。
+一层一层往上堆，每多一层，就多买一整套参数。
+楼越高越聪明，也越贵。
+第二条，往宽里铺，也就是 MoE。
+每层坐一排专家，来一个字，只叫醒两三个。
+省了算力，但是工位还得占着。
+现在这两条路都到了钝的地方。
+再往上盖，边际收益在掉。
+再往宽铺，显存先撑不住。
+第三条路就有人回去看了。
+楼不盖那么高，中间挑一段，走完再走一遍。
+同一组权重，用三次。
+这条路叫循环架构。
+它不新，三十年前就有人想过，但是没商用过。</p>
+<h3>③ 真实设计</h3>
+<p>看两个真实设计。
+Inkling 2 Mini，物理上二十四层，中间十二层跑三遍。
+二十四层的身子，四十八层的思考深度，参数一个没多存。
+所以权重压下来只有二十个 G，三十二 G 的 Mac 就能跑，社区量化到五点四 G。
+GLM-5.4 更巧。
+它不从零训循环，因为以前试过，同等算力打不过普通模型。
+它拿训好的底座，挑出二十八层，让这二十八层共享权重跑两遍。
+参数没怎么涨，深度翻倍。
+记住两个数：十二层跑三遍，二十八层跑两遍。
+钥匙都在"共享权重"这四个字上。</p>
+<h3>④ 两个死穴</h3>
+<p>听到这儿你该皱眉了。
+同一个地方走两遍，两个问题躲不开。
+第一，数值不会越滚越大，最后炸掉吗？
+第二，跑两遍要存两份状态，长文本显存不就爆了？
+这两个坑，正是循环架构十几年没商用的原因。
+GLM 的解法，一个很土，一个很聪明。
+先说土的：阀门。
+第一遍算完，不直接倒进第二遍。
+每个字配一个门控，自己决定开多大。
+像麦克风对着音箱，不加阀门，声音就会啸叫。
+更有意思的是训完之后，它自己长出了分工。
+第一遍阀门开得小，先捋全局；第二遍开大，把推理结果写进去。
+遇到特别难的字，第一遍就多开一点。
+再说聪明的：混合缓存。
+先说缓存是什么。
+它不是文字笔记，是每个字在每一层算出来的两组向量，生成新字时靠它们算注意力。
+普通模型跑一遍，十万字存十万个位置，够了。
+但因为循环两遍，第二遍每个字的状态都变了，按最直白的做法得再存一整套。
+十万字，两份，显存直接翻倍。
+GLM 怎么办？
+它把第二遍要看的东西拆成远近两块。
+远的，不重算，直接复用第一遍存好的重点位置。
+近的，只对眼前一小段重新算，框跟着阅读进度往后滑。
+算的时候，远近拼在一起算。
+那新旧向量混着算，不会对不上吗？
+能对上。同一组权重、同一个阀门，向量本来就在相近的空间里。
+但是更关键的一点，很多人会漏掉：这个机制在继续训练的时候就打开了。
+所以模型是真练出来的，不是推理时硬套上去的。
+这句话是照妖镜，以后看到谁说自己"循环"，先问这一句。</p>
+<h3>⑤ 代价</h3>
+<p>但是它不是免费午餐。
+它做了一笔很清醒的交换：用算力时间，换显存和参数。
+层数没变，权重没多存，可一个字要在里面转两圈、三圈，计算量省不掉。
+所以它最大的短板是慢。
+GLM 给了好几档思考强度，但开发者反馈，开到高强度偶尔会在小任务上长考，甚至超时。
+所以到今天，开源权重还没放出来，只能走官方入口。
+这波更像方向验证，还不是终局。</p>
+<h3>⑥ 收束</h3>
+<p>但从端侧小模型到超大旗舰，正在殊途同归。
+因为堆参数的边际收益越来越低，在架构上抠深度，会变成常规选项。
+所以给你一把尺子。
+下次看到"参数没涨但更强"，先别急着信。
+问一句：它多花了多少时间？
+延迟换来的深度，你的场景吃不吃得下。
+它用时间换空间。
+这笔账划不划算，取决于你等不等得起。
+你手上那个场景，等得起吗？</p></div></div></body></html>

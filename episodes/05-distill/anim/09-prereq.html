@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="base.css">
+<style>
+.head{ font-size:26px; font-weight:500; letter-spacing:.22em; color:var(--w2);
+  margin-bottom:60px; opacity:0; animation:fadeUp .8s .1s both cubic-bezier(0.19,1,0.22,1); }
+.row{ display:flex; align-items:center; gap:50px; }
+.col{ display:flex; flex-direction:column; align-items:center; gap:18px; }
+.face{ width:120px; height:120px; border-radius:50%; border:var(--lw) solid var(--stroke);
+  display:flex; align-items:center; justify-content:center; opacity:0; }
+.cA .face{ animation:fadeUp .7s .5s both cubic-bezier(0.19,1,0.22,1); border-color:var(--line); }
+.cB .face{ animation:fadeUp .7s 1.4s both cubic-bezier(0.19,1,0.22,1); }
+.em{ font-size:52px; font-weight:800; color:var(--w1); }
+.nm{ font-size:27px; font-weight:800; color:var(--w1); letter-spacing:.03em; text-align:center;
+  opacity:0; }
+.cA .nm{ animation:fadeUp .6s .8s both; }
+.cB .nm{ animation:fadeUp .6s 1.7s both; }
+.dt{ font-size:20px; font-weight:400; color:var(--w2); letter-spacing:.04em; text-align:center;
+  line-height:1.5; opacity:0; }
+.cA .dt{ animation:fadeUp .6s 1.0s both; }
+.cB .dt{ animation:fadeUp .6s 1.9s both; }
+.arw{ font-size:44px; font-weight:800; color:var(--w3); opacity:0;
+  animation:fadeUp .6s 1.15s both; }
+.res{ border:var(--lw) solid var(--line); border-radius:16px; padding:26px 34px; margin-top:64px;
+  display:flex; align-items:center; gap:18px; opacity:0;
+  animation:fadeUp .8s 2.5s both cubic-bezier(0.34,1.56,0.64,1); }
+.res .k{ font-size:30px; font-weight:800; color:var(--w1); letter-spacing:.03em; }
+.res .v{ font-size:24px; font-weight:400; color:var(--w2); letter-spacing:.04em; }
+</style></head>
+<body><div class="stage">
+  <div class="head txt-shadow">但有个重要前提：学生得先有基础</div>
+  <div class="row">
+    <div class="col cA">
+      <div class="face ln-shadow"><span class="em txt-shadow">✓</span></div>
+      <div class="nm txt-shadow">会做家常菜的人</div>
+      <div class="dt txt-shadow">跟大厨学几道菜<br>进步很快</div>
+    </div>
+    <div class="arw txt-shadow">→</div>
+    <div class="col cB">
+      <div class="face ln-shadow"><span class="em txt-shadow">–</span></div>
+      <div class="nm txt-shadow">连锅都没碰过的人</div>
+      <div class="dt txt-shadow">看完同样的示范<br>效果差很多</div>
+    </div>
+  </div>
+  <div class="res ln-shadow">
+    <span class="k txt-shadow">模型也一样</span>
+    <span class="v txt-shadow">得先是个理解力、知识都不错的模型，再跟更强的学</span>
+  </div>
+</div></body></html>

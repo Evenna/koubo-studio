@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="base.css">
+<style>
+.head{ font-size:26px; font-weight:500; letter-spacing:.22em; color:var(--w2);
+  margin-bottom:56px; opacity:0; animation:fadeUp .8s .1s both cubic-bezier(0.19,1,0.22,1); }
+.flow{ display:flex; align-items:center; gap:0; }
+.box{ border:var(--lw) solid var(--stroke); border-radius:14px; padding:28px 30px;
+  display:flex; flex-direction:column; align-items:center; gap:10px; opacity:0; }
+.box .t{ font-size:32px; font-weight:800; color:var(--w1); letter-spacing:.02em; white-space:nowrap; }
+.box .s{ font-size:20px; font-weight:400; color:var(--w2); letter-spacing:.04em; white-space:nowrap; }
+.b1{ animation:fadeUp .8s .4s both cubic-bezier(0.19,1,0.22,1); }
+.b2{ animation:fadeUp .8s 1.6s both cubic-bezier(0.19,1,0.22,1); border-color:var(--line); }
+.b3{ animation:fadeUp .8s 2.8s both cubic-bezier(0.34,1.56,0.64,1); }
+.arr{ width:110px; height:50px; margin:0 14px; position:relative; }
+.arr svg{ width:100%; height:100%; overflow:visible; }
+.arr path{ stroke:var(--line); stroke-width:var(--lw); fill:none; stroke-linecap:round;
+  stroke-dasharray:120; stroke-dashoffset:120; }
+.a1 path{ animation:flow .8s 1.1s both cubic-bezier(0.19,1,0.22,1); }
+.a1 .hd{ stroke-dasharray:none; stroke-dashoffset:0; opacity:0; animation:fadeIn .3s 1.8s both; }
+.a2 path{ animation:flow .8s 2.3s both cubic-bezier(0.19,1,0.22,1); }
+.a2 .hd{ stroke-dasharray:none; stroke-dashoffset:0; opacity:0; animation:fadeIn .3s 3.0s both; }
+.alabel{ position:absolute; top:-32px; left:50%; transform:translateX(-50%);
+  font-size:19px; font-weight:400; letter-spacing:.08em; color:var(--w2); white-space:nowrap; opacity:0; }
+.a1 .alabel{ animation:fadeUp .6s 1.3s both; }
+.a2 .alabel{ animation:fadeUp .6s 2.5s both; }
+.foot{ margin-top:60px; font-size:24px; font-weight:400; letter-spacing:.06em; color:var(--w1);
+  opacity:0; animation:fadeUp .8s 3.4s both; }
+.foot b{ font-weight:800; }
+</style></head>
+<body><div class="stage">
+  <div class="head txt-shadow">另一种学法：不抄答案，让老师"打分"</div>
+  <div class="flow">
+    <div class="box b1 ln-shadow"><div class="t txt-shadow">学生的回答</div><div class="s txt-shadow">学生模型先答</div></div>
+    <div class="arr a1 ln-shadow"><div class="alabel txt-shadow">交给老师评</div>
+      <svg viewBox="0 0 110 50"><path d="M4 25 L96 25"/><path class="hd" d="M82 12 L102 25 L82 38"/></svg></div>
+    <div class="box b2 ln-shadow"><div class="t txt-shadow">更强模型打分</div><div class="s txt-shadow">给出好坏评价</div></div>
+    <div class="arr a2 ln-shadow"><div class="alabel txt-shadow">指导训练</div>
+      <svg viewBox="0 0 110 50"><path d="M4 25 L96 25"/><path class="hd" d="M82 12 L102 25 L82 38"/></svg></div>
+    <div class="box b3 ln-shadow"><div class="t txt-shadow">学生改进</div><div class="s txt-shadow">照评价调整</div></div>
+  </div>
+  <div class="foot txt-shadow">这就是<b>间接地学</b>——不直接抄，用评价来指导</div>
+</div></body></html>

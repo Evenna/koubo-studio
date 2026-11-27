@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="base.css">
+<style>
+.head{ font-size:26px; font-weight:500; letter-spacing:.22em; color:var(--w2);
+  margin-bottom:60px; opacity:0; animation:fadeUp .8s .1s both cubic-bezier(0.19,1,0.22,1); }
+.flow{ display:flex; align-items:center; gap:0; }
+.box{ border:var(--lw) solid var(--stroke); border-radius:14px; padding:30px 34px;
+  display:flex; flex-direction:column; align-items:center; gap:12px; opacity:0; }
+.box .t{ font-size:34px; font-weight:800; color:var(--w1); letter-spacing:.03em; white-space:nowrap; }
+.box .s{ font-size:21px; font-weight:400; color:var(--w2); letter-spacing:.05em; white-space:nowrap; }
+.b1{ animation:fadeUp .8s .4s both cubic-bezier(0.19,1,0.22,1); }
+.b2{ animation:fadeUp .8s 1.5s both cubic-bezier(0.19,1,0.22,1); }
+.b3{ animation:fadeUp .8s 2.5s both cubic-bezier(0.34,1.56,0.64,1); border-color:var(--line); }
+.arr{ width:120px; height:50px; margin:0 18px; position:relative; }
+.arr svg{ width:100%; height:100%; overflow:visible; }
+.arr path{ stroke:var(--line); stroke-width:var(--lw); fill:none; stroke-linecap:round;
+  stroke-dasharray:130; stroke-dashoffset:130; }
+.a1 path{ animation:flow .8s 1.05s both cubic-bezier(0.19,1,0.22,1); }
+.a1 .hd{ stroke-dasharray:none; stroke-dashoffset:0; opacity:0; animation:fadeIn .3s 1.75s both; }
+.a2 path{ animation:flow .8s 2.05s both cubic-bezier(0.19,1,0.22,1); }
+.a2 .hd{ stroke-dasharray:none; stroke-dashoffset:0; opacity:0; animation:fadeIn .3s 2.75s both; }
+.alabel{ position:absolute; top:-32px; left:50%; transform:translateX(-50%);
+  font-size:19px; font-weight:400; letter-spacing:.1em; color:var(--w2); white-space:nowrap; opacity:0; }
+.a1 .alabel{ animation:fadeUp .6s 1.25s both; }
+.a2 .alabel{ animation:fadeUp .6s 2.25s both; }
+.foot{ margin-top:62px; font-size:24px; font-weight:400; letter-spacing:.08em; color:var(--w1);
+  opacity:0; animation:fadeUp .8s 3.2s both; }
+.foot b{ font-weight:800; }
+</style></head>
+<body><div class="stage">
+  <div class="head txt-shadow">拿去训练学生前，先做两件事</div>
+  <div class="flow">
+    <div class="box b1 ln-shadow"><div class="t txt-shadow">老师的示范</div><div class="s txt-shadow">问题+过程+答案</div></div>
+    <div class="arr a1 ln-shadow"><div class="alabel txt-shadow">筛掉错的</div>
+      <svg viewBox="0 0 120 50"><path d="M4 25 L104 25"/><path class="hd" d="M90 12 L110 25 L90 38"/></svg></div>
+    <div class="box b2 ln-shadow"><div class="t txt-shadow">合格教材</div><div class="s txt-shadow">答案对 · 步骤清</div></div>
+    <div class="arr a2 ln-shadow"><div class="alabel txt-shadow">SFT 训练</div>
+      <svg viewBox="0 0 120 50"><path d="M4 25 L104 25"/><path class="hd" d="M90 12 L110 25 L90 38"/></svg></div>
+    <div class="box b3 ln-shadow"><div class="t txt-shadow">学生模型</div><div class="s txt-shadow">参数随之调整</div></div>
+  </div>
+  <div class="foot txt-shadow">本质，就是用<b>老师生成的数据</b>做 SFT</div>
+</div></body></html>

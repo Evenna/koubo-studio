@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="base.css">
+<style>
+.head{ font-size:26px; font-weight:500; letter-spacing:.22em; color:var(--w2);
+  margin-bottom:58px; opacity:0; animation:fadeUp .8s .1s both cubic-bezier(0.19,1,0.22,1); }
+.two{ display:flex; gap:64px; }
+.card{ width:430px; border:var(--lw) solid var(--stroke); border-radius:18px;
+  padding:40px 34px; display:flex; flex-direction:column; gap:22px; opacity:0; }
+.c1{ animation:fadeUp .8s .4s both cubic-bezier(0.19,1,0.22,1); }
+.c2{ animation:fadeUp .8s 1.3s both cubic-bezier(0.19,1,0.22,1); border-color:var(--line); }
+.tag{ font-size:20px; font-weight:400; letter-spacing:.18em; color:var(--w3); }
+.ttl{ font-size:36px; font-weight:800; color:var(--w1); letter-spacing:.03em; }
+.line{ display:flex; align-items:center; gap:14px; font-size:23px; font-weight:500;
+  color:var(--w1); letter-spacing:.02em; opacity:0; }
+.dot{ width:13px; height:13px; border-radius:50%; border:var(--lw) solid var(--line); flex:none; }
+.c1 .line:nth-of-type(1){ animation:fadeUp .5s .8s both; }
+.c1 .line:nth-of-type(2){ animation:fadeUp .5s 1.05s both; }
+.c2 .line:nth-of-type(1){ animation:fadeUp .5s 1.7s both; }
+.c2 .line:nth-of-type(2){ animation:fadeUp .5s 1.95s both; }
+.c2 .line:nth-of-type(3){ animation:fadeUp .5s 2.2s both; }
+.foot{ margin-top:56px; font-size:25px; font-weight:500; letter-spacing:.06em; color:var(--w1);
+  opacity:0; animation:fadeUp .8s 2.7s both; }
+.foot b{ font-weight:800; }
+</style></head>
+<body><div class="stage">
+  <div class="head txt-shadow">你想学做菜，有两种办法</div>
+  <div class="two">
+    <div class="card c1 ln-shadow">
+      <div class="tag txt-shadow">办法一</div>
+      <div class="ttl txt-shadow">自己反复试</div>
+      <div class="line txt-shadow"><span class="dot ln-shadow"></span>盐放多了，下次少一点</div>
+      <div class="line txt-shadow"><span class="dot ln-shadow"></span>火候不对，再调整</div>
+    </div>
+    <div class="card c2 ln-shadow">
+      <div class="tag txt-shadow">办法二</div>
+      <div class="ttl txt-shadow">请大厨做给你看</div>
+      <div class="line txt-shadow"><span class="dot ln-shadow"></span>什么时候下锅</div>
+      <div class="line txt-shadow"><span class="dot ln-shadow"></span>什么时候翻面</div>
+      <div class="line txt-shadow"><span class="dot ln-shadow"></span>为什么现在要关火</div>
+    </div>
+  </div>
+  <div class="foot txt-shadow">蒸馏，走的是 <b>办法二</b>——跟着"示范"来学</div>
+</div></body></html>
