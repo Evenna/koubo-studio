@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loop Transformer：同一组层多跑几遍 · script/draft-v1.md</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0D0E11;color:#F2EDE4;font:15px/1.7 -apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.w{max-width:980px;margin:0 auto;padding:56px 28px 90px}a{color:#F2EDE4}
+h1{font-size:34px;margin:0 0 6px;letter-spacing:.02em}.sub{color:#8a8f98;margin:0 0 40px}
+.flow{display:flex;gap:0;margin:0 0 44px;border-top:1px solid #23262c;border-bottom:1px solid #23262c}
+.flow div{flex:1;padding:14px 10px;font-size:13px;color:#8a8f98}.flow b{display:block;color:#F2EDE4;font-size:14px}
+.ep{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 0;border-top:1px solid #1b1d22}
+.no{font:600 28px/1 "Bebas Neue",Impact,sans-serif;color:#4a4f58}
+.t{font-size:19px;font-weight:600}.st{font-size:12px;margin-left:10px;padding:1px 8px;border-radius:9px;border:1px solid}
+.note{color:#8a8f98;font-size:13px;margin:2px 0 12px}
+.row{display:grid;grid-template-columns:52px 1fr;font-size:14px;line-height:2}.row span{color:#5c616b}
+.row a{margin-right:16px;text-decoration:none;border-bottom:1px solid #3a3e46}.row a:hover{border-color:#E5673F}
+.row i{color:#3d414a;font-style:normal}a.fin{border-color:#8FD3B4}
+.doc{max-width:820px}.doc pre{white-space:pre-wrap;background:#14161a;padding:14px}.doc table{border-collapse:collapse}
+.doc td,.doc th{border:1px solid #2a2d33;padding:4px 8px}.back{color:#8a8f98;text-decoration:none;font-size:13px}
+</style></head><body><div class="w"><a class="back" href="../../../index.html">← 返回总览</a><h1 style="font-size:22px;margin-top:18px">Loop Transformer：同一组层多跑几遍 · script/draft-v1</h1><div class="doc"><p>【0:00–0:20｜画面：11/20 Thinking Machines 发布页 "running the middle layers three times" → 11/23 智谱 GLM-5.4 文档页「首款 Loop Transformer」→ 两张架构图叠在一起】</p>
+<h3>① 四天，两份发布</h3>
+<p>十一月二十号，Thinking Machines 开源了一个小模型，叫 Inkling 2 Mini。<br />
+发布页第一段写着：中间几层，每个字跑三遍。<br />
+三天后，智谱发了旗舰 GLM-5.4。<br />
+文档开头写着：首款基于 Loop Transformer 的旗舰。<br />
+一个两百多亿参数，一个七千五百亿。<br />
+差了快三十倍，用的是同一招。<br />
+我第一反应是：这不就是偷懒吗。<br />
+同一组层多跑几遍，怎么就变聪明了？<br />
+看完两家的文档，我发现想简单了。</p>
+<h3>② 参数不涨，凭什么变聪明？</h3>
+<p>先看以前怎么让模型变聪明。<br />
+模型是一层一层的。<br />
+一个字从底层进去，每过一层加工一次。<br />
+想更深，就多盖几层。<br />
+但是每多一层，就多一套参数。<br />
+后来有了 MoE，混合专家。<br />
+一个字只叫醒几个专家，算力省了。<br />
+但是所有专家都得占着显存。<br />
+所以两条路，聪明都拿显存换。<br />
+循环换了个思路：层不加，同一组层多走几遍。<br />
+Inkling 一共二十四层，切成四段，每段六层。<br />
+头尾两段各跑一遍，中间十二层跑三遍。<br />
+二十四层的身子，走出四十八层的深度。<br />
+为什么偏偏循环中间？<br />
+他们试过循环最后十二层。<br />
+二十八项测试，中间赢了二十七项。<br />
+头尾忙着翻译，琢磨的活在中间。<br />
+所以整个模型只有二十 G 左右。<br />
+研究员在飞机上断网，用 MacBook 跑它，写出了一个飞行模拟器。<br />
+但是有一样东西，你让它跑几遍都不会多。<br />
+知识。<br />
+官方写了：能记多少事实，主要看总参数。<br />
+所以它的事实题，跟同尺寸模型差不多。<br />
+没学过的，想几遍也想不出来。</p>
+<h3>③ 同一组层走两遍，不会出事吗？</h3>
+<p>智谱的做法更有意思。<br />
+它没从零训。<br />
+因为他们承认，从零训循环，同样算力打不过普通模型。<br />
+所以它拿训好的底座，挑出二十八层接着训，跑两遍。<br />
+听到这儿你该皱眉了。<br />
+同一组层跑两遍，有两个坑躲不开。<br />
+第一个坑：数值会越滚越大。<br />
+第一遍的结果整个叠进第二遍。<br />
+越叠越大，模型就乱了。<br />
+所以智谱给每个字配了一个阀门。<br />
+每一遍算完，不是全倒回去，是按比例写回。<br />
+训完之后，阀门自己长出了分工。<br />
+第一遍开得小，先把上下文铺好。<br />
+第二遍开大，把精细推理的结果写进去。<br />
+碰到难猜的字，第一遍就多开一点。<br />
+没人教它这么分，是训练里自己长出来的。<br />
+第二个坑更要命：显存。<br />
+模型每读一个字，都在每层存一组向量，叫 KV 缓存。<br />
+后面写字，全靠翻它。<br />
+按最笨的做法，跑两遍就存两份，显存直接翻倍。<br />
+智谱的办法是：远的不重算，近的才重算。<br />
+远处的，第二遍直接用第一遍存好的。<br />
+只有眼前一小段重新算。<br />
+这个小窗口跟着往后滑。<br />
+多跑一遍，多出来的只是一个小窗口。<br />
+那第一遍和第二遍的东西混着用，对得上吗？<br />
+对得上，因为接着训的时候，就是这么混着练的。</p>
+<h3>④ 多想一遍，代价是什么？</h3>
+<p>但是循环不是免费午餐。<br />
+它是拿时间换空间。<br />
+每个字要多转几圈，这份算力省不掉。<br />
+所以它的短板是慢。<br />
+智谱自己列了局限：模型容易陷进马拉松式的长考。<br />
+还有一个更隐蔽的变化。<br />
+智谱用三百亿参数的模型做过对照。<br />
+参数一样，循环版五项测试全涨，输出反而短了一成多。<br />
+Inkling 也一样：循环越多，思维链越短。<br />
+想得更深，写得更少。<br />
+那以后你靠读思维链看它在想什么，还读得到吗？<br />
+Thinking Machines 测下来，目前还读得懂。<br />
+但是这件事，业界没定论。<br />
+还有，七千五百亿比肩两三万亿，是官方说法。<br />
+完整跑分和开源权重，今天都还没放出来。</p>
+<h3>⑤ 下次看到"参数没涨但更强"</h3>
+<p>所以回头看，这四天不是巧合。<br />
+一个塞进笔记本，一个做成旗舰。<br />
+堆参数太贵，两家都选了多想几遍。<br />
+省下显存，花掉时间。<br />
+能把题想深，补不了知识。<br />
+下次再看到"参数没涨但更强"，你先问两件事。<br />
+它每个字多花了多少时间？<br />
+它变强的是推理，还是知识？<br />
+你手上的活，缺的是脑子，还是知识？</p></div></div></body></html>

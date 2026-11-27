@@ -16,6 +16,8 @@ EH = "https://evenna.github.io/evans-home"
 
 # status: draft=改稿中, wait=等你录, anim=做动画中, done=已定稿
 EPISODES = [
+  ("05-perplexity-ruler", "OpenAI 的智力尺子：困惑度", "draft", "初稿 v1 待你审 · 1086 字 ≈ 4.0 分钟", []),
+  ("04-loop-transformer", "Loop Transformer：同一组层多跑几遍", "draft", "初稿 v1 待你审 · 1119 字 ≈ 4.1 分钟", []),
   ("03-ai-infra", "AI Infra 是什么", "draft", "初稿 v1 待你审", []),
   ("02-xiaodou", "小豆 Personal Agent", "done", "竖版 49 镜 · 4:22",
      [("成片", f"{EH}/xiaodou-fde/"), ("在线源码预览", f"{EH}/xiaodou-fde/src/player.html"),
@@ -51,7 +53,7 @@ def page(title, body):
 def render_doc(src: pathlib.Path, ep_title):
     txt = src.read_text(encoding="utf-8", errors="ignore")
     if src.suffix in (".md", ".txt"):
-        body = markdown.markdown(txt, extensions=["tables", "fenced_code"]) if (txt.count("#") > 2 or "|" in txt) else \
+        body = markdown.markdown(txt, extensions=["tables", "fenced_code"] + (["nl2br"] if src.parent.name == "script" and src.parent.parent.name[:2] > "03" else [])) if (txt.count("#") > 2 or "|" in txt) else \
             "".join(f"<p>{html.escape(l)}</p>" for l in txt.splitlines() if l.strip())
     else:
         return None
