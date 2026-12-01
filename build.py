@@ -12,7 +12,7 @@ import html, pathlib, re, markdown
 ROOT = pathlib.Path(__file__).parent
 EP = ROOT / "episodes"
 GH = "https://github.com/Evenna/koubo-studio"
-EH = "https://evenna.github.io/evans-home"
+KB = "https://evenna.github.io/koubo"
 
 # status: draft=改稿中, wait=等你录, anim=做动画中, done=已定稿
 EPISODES = [
@@ -20,11 +20,11 @@ EPISODES = [
   ("04-loop-transformer", "Loop Transformer：同一组层多跑几遍", "script", "稿子定稿 · 1146 字 ≈ 4.2 分钟 · 不做动画", []),
   ("03-ai-infra", "AI Infra 是什么", "script", "稿子定稿 · 1020 字 ≈ 3.8 分钟 · 纯口播 · 不做动画", []),
   ("02-xiaodou", "小豆 Personal Agent", "done", "竖版 49 镜 · 4:22",
-     [("成片", f"{EH}/xiaodou-fde/"), ("在线源码预览", f"{EH}/xiaodou-fde/src/player.html"),
-      ("源码", "https://github.com/Evenna/evans-home/tree/main/xiaodou-fde/src")]),
+     [("成片", f"{KB}/xiaodou/"), ("在线源码预览", f"{KB}/xiaodou/src/player.html"),
+      ("源码", "https://github.com/Evenna/koubo/tree/main/xiaodou/src")]),
   ("01-fde", "FDE 前线部署工程师", "done", "横版 29 镜 · 2:31 · 含发布包",
-     [("成片", f"{EH}/fde-talk/"), ("在线源码预览", f"{EH}/fde-talk/src/player.html"),
-      ("源码", "https://github.com/Evenna/evans-home/tree/main/fde-talk/src")]),
+     [("成片", f"{KB}/fde-talk/"), ("在线源码预览", f"{KB}/fde-talk/src/player.html"),
+      ("源码", "https://github.com/Evenna/koubo/tree/main/fde-talk/src")]),
 ]
 STAT = {"draft": ("改稿中", "#E9B44C"), "wait": ("等你录音", "#7FB2FF"),
         "script": ("稿子定稿", "#7FB2FF"), "anim": ("做动画中", "#E5673F"), "done": ("已定稿", "#8FD3B4")}
