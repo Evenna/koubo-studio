@@ -16,9 +16,9 @@ EH = "https://evenna.github.io/evans-home"
 
 # status: draft=改稿中, wait=等你录, anim=做动画中, done=已定稿
 EPISODES = [
-  ("05-perplexity-ruler", "OpenAI 的智力尺子：困惑度", "anim", "稿子已定 · 1087 字 ≈ 4.0 分钟 · 竖版动画制作中", []),
-  ("04-loop-transformer", "Loop Transformer：同一组层多跑几遍", "anim", "稿子已定 · 1146 字 ≈ 4.2 分钟 · 竖版动画制作中", []),
-  ("03-ai-infra", "AI Infra 是什么", "draft", "初稿 v1 待你审", []),
+  ("05-perplexity-ruler", "OpenAI 的智力尺子：困惑度", "script", "稿子定稿 · 1087 字 ≈ 4.0 分钟 · 不做动画", []),
+  ("04-loop-transformer", "Loop Transformer：同一组层多跑几遍", "script", "稿子定稿 · 1146 字 ≈ 4.2 分钟 · 不做动画", []),
+  ("03-ai-infra", "AI Infra 是什么", "script", "稿子定稿 · 1003 字 ≈ 3.7 分钟 · 不做动画", []),
   ("02-xiaodou", "小豆 Personal Agent", "done", "竖版 49 镜 · 4:22",
      [("成片", f"{EH}/xiaodou-fde/"), ("在线源码预览", f"{EH}/xiaodou-fde/src/player.html"),
       ("源码", "https://github.com/Evenna/evans-home/tree/main/xiaodou-fde/src")]),
@@ -27,7 +27,7 @@ EPISODES = [
       ("源码", "https://github.com/Evenna/evans-home/tree/main/fde-talk/src")]),
 ]
 STAT = {"draft": ("改稿中", "#E9B44C"), "wait": ("等你录音", "#7FB2FF"),
-        "anim": ("做动画中", "#E5673F"), "done": ("已定稿", "#8FD3B4")}
+        "script": ("稿子定稿", "#7FB2FF"), "anim": ("做动画中", "#E5673F"), "done": ("已定稿", "#8FD3B4")}
 SLOTS = [("script", "稿子"), ("storyboard", "分镜"), ("anim", "动画"), ("publish", "发布")]
 
 CSS = """
@@ -53,7 +53,7 @@ def page(title, body):
 def render_doc(src: pathlib.Path, ep_title):
     txt = src.read_text(encoding="utf-8", errors="ignore")
     if src.suffix in (".md", ".txt"):
-        body = markdown.markdown(txt, extensions=["tables", "fenced_code"] + (["nl2br"] if src.parent.name == "script" and src.parent.parent.name[:2] > "03" else [])) if (txt.count("#") > 2 or "|" in txt) else \
+        body = markdown.markdown(txt, extensions=["tables", "fenced_code"] + (["nl2br"] if src.parent.name == "script" and src.parent.parent.name[:2] >= "03" else [])) if (txt.count("#") > 2 or "|" in txt) else \
             "".join(f"<p>{html.escape(l)}</p>" for l in txt.splitlines() if l.strip())
     else:
         return None
