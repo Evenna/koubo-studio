@@ -18,7 +18,7 @@ EH = "https://evenna.github.io/evans-home"
 EPISODES = [
   ("05-perplexity-ruler", "OpenAI 的智力尺子：困惑度", "script", "稿子定稿 · 1087 字 ≈ 4.0 分钟 · 不做动画", []),
   ("04-loop-transformer", "Loop Transformer：同一组层多跑几遍", "script", "稿子定稿 · 1146 字 ≈ 4.2 分钟 · 不做动画", []),
-  ("03-ai-infra", "AI Infra 是什么", "script", "稿子定稿 · 1003 字 ≈ 3.7 分钟 · 不做动画", []),
+  ("03-ai-infra", "AI Infra 是什么", "script", "稿子定稿 · 1020 字 ≈ 3.8 分钟 · 纯口播 · 不做动画", []),
   ("02-xiaodou", "小豆 Personal Agent", "done", "竖版 49 镜 · 4:22",
      [("成片", f"{EH}/xiaodou-fde/"), ("在线源码预览", f"{EH}/xiaodou-fde/src/player.html"),
       ("源码", "https://github.com/Evenna/evans-home/tree/main/xiaodou-fde/src")]),
