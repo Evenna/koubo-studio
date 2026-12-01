@@ -96,7 +96,8 @@ def main():
     flow = "".join(f"<div><b>{a}</b>{b}</div>" for a, b in [
         ("① 改稿", "Manta 拉稿 → draft-vN"), ("② 你审 + 录", "确认的 → final"),
         ("③ 分镜", "按录音写 → storyboard"), ("④ 动画", "源码 + 卡点 → anim"), ("⑤ 发布包", "→ publish")])
-    body = f'<h1>口播工作台</h1><p class="sub">每期一行，按「稿子 → 分镜 → 动画 → 发布」排好。绿色边的是定稿，其余是草稿。最新的在最上面。</p><div class="flow">{flow}</div>{"".join(rows)}'
+    body = (f'<h1>口播工作台</h1><p class="sub">每期一行，按「稿子 → 分镜 → 动画 → 发布」排好。绿色边的是定稿，其余是草稿。最新的在最上面。'
+            f'成片和技能都在 <a href="https://evenna.github.io/koubo/">口播成片库</a>。</p><div class="flow">{flow}</div>{"".join(rows)}')
     (ROOT / "index.html").write_text(page("口播工作台", body), encoding="utf-8")
     print("ok", len(rows))
 
